@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Per-person capacity planning for Jira Cloud, including Jira Standard: weekly hours, time off and holidays against the work assigned in Jira. Runs on Atlassian.">
+<title>Capacity Planning &amp; Team Workload for Jira — Documentation</title><link rel="stylesheet" href="../assets/style.css"><link rel="icon" href="../assets/logo-144.png"></head>
+<body><header><div class="wrap"><a class="brand" href="../">Parviz Kandiyorov Apps</a>
+<nav><a href="../capacity-planner/">Documentation</a><a href="../support/">Support &amp; SLA</a><a href="../capacity-planner/privacy/">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1>Capacity Planning &amp; Team Workload for Jira</h1>
+<p>See, person by person and week by week, how many hours of work are planned against how many hours each person really has.
+Works on every Jira Cloud plan, including Standard, where Jira's own individual capacity planning is not available.
+Runs on Atlassian: no external servers.</p>
+<figure><img class="shot" src="../assets/cp-01-grid.jpg" alt="The capacity grid: people by weeks, planned hours against available hours."><figcaption>The capacity grid: green under 80%, yellow 80–100%, red over 100%. (Sample data.)</figcaption></figure>
+<h2>Get started</h2>
+<ol>
+<li>Install the app from the Atlassian Marketplace.</li>
+<li>A Jira administrator opens <strong>Jira settings → Apps → Capacity Planner settings</strong> and creates a team:
+  everyone who can be assigned issues in a project, or people picked by name.</li>
+<li>Open <strong>Apps → Capacity Planner</strong> in the Jira top menu, pick the team and a horizon of 4, 8 or 12 weeks.</li>
+<li>The first time, Jira asks you to <strong>Allow access</strong>: the app reads Jira on your behalf, so you only see issues you can already see.</li>
+</ol>
+<h2>Reading the grid</h2>
+<p>Each cell shows <em>planned hours / available hours</em> and the load in percent. Click a cell to see the work items behind it.
+<strong>Later</strong> shows hours that fall after the horizon. <strong>Unscheduled</strong> lists estimated work with no due date or sprint;
+<strong>No estimate</strong> lists work with neither a remaining estimate nor story points.</p>
+<figure><img class="shot" src="../assets/cp-02-details.jpg" alt="Work items behind one week of one person."><figcaption>Click a week to see the work items behind it. (Sample data.)</figcaption></figure>
+<h2>How workload is calculated</h2>
+<ul>
+<li>Work items: open issues assigned to team members that match the JQL filter (default <code>statusCategory != Done</code>).</li>
+<li>Size: the remaining estimate. If it is empty, story points × hours per point (default 6).</li>
+<li>Dates: from the start date (the field chosen in settings, else the sprint start, else today) to the due date (else the sprint end).
+  Hours are spread evenly over the assignee's working days in that range. Work is never planned in the past;
+  overdue work lands on the next working day and is marked overdue.</li>
+</ul>
+<h2>Available hours</h2>
+<p>Weekly hours × availability % on the person's working days, minus time off and company holidays. Everyone sets their own
+values under <strong>My availability</strong>; Jira administrators can change anyone's.</p>
+<figure><img class="shot" src="../assets/cp-03-availability.jpg" alt="Weekly hours, availability, working days and time off."><figcaption>Weekly hours, part-time availability, working days (for example Sun–Thu) and time off.</figcaption></figure>
+<h2>Settings (Jira administrators)</h2>
+<p>Teams, the story points field (auto-detected by default), hours per story point, the start date field, the default JQL filter and company holidays.</p>
+<figure><img class="shot" src="../assets/cp-04-settings.jpg" alt="Capacity Planner settings."><figcaption>Estimates and calendar settings.</figcaption></figure>
+<h2>Limits</h2>
+<ul>
+<li>The app only reads Jira; it never changes issues.</li>
+<li>Up to 200 people per team and 1,000 issues per view. If more issues match, a warning asks you to narrow the JQL filter.</li>
+</ul>
+<h2>Support</h2>
+<p><a href="mailto:support@parviz.tj">support@parviz.tj</a> · Monday–Friday, 9:00 AM – 6:00 PM US Eastern · first response within 24 hours.
+See <a href="../support/">Support &amp; SLA</a>.</p>
+</main>
+<footer><div class="wrap">Parviz Kandiyorov &middot; <a href="mailto:support@parviz.tj">support@parviz.tj</a></div></footer>
+</body></html>
