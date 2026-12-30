@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Confluence Cloud inherits view restrictions but not edit restrictions. Edit Inheritance copies a parent page's edit restriction to new, moved and existing child pages. Runs on Atlassian.">
-<title>Edit Inheritance for Confluence — Documentation</title><link rel="stylesheet" href="../assets/style.css"><link rel="icon" href="../assets/logo-144.png"></head>
+<title>Edit Inheritance: Child Page Edit Restrictions — Documentation</title><link rel="stylesheet" href="../assets/style.css"><link rel="icon" href="../assets/logo-144.png"></head>
 <body><header><div class="wrap"><a class="brand" href="../">Parviz Kandiyorov Apps</a>
 <nav><a href="../edit-inheritance-for-confluence/">Documentation</a><a href="../support/">Support &amp; SLA</a><a href="../privacy-policy/">Privacy</a></nav></div></header>
 <main class="wrap">
-<h1>Edit Inheritance for Confluence</h1>
+<h1>Edit Inheritance: Child Page Edit Restrictions</h1>
 <p>Confluence Cloud passes <strong>view</strong> restrictions down to child pages, but not <strong>edit</strong> restrictions.
-Edit Inheritance for Confluence closes that gap: turn it on for a page, and every child page created
+Edit Inheritance closes that gap: turn it on for a page, and every child page created
 under it or moved under it gets the same edit restriction automatically.</p>
-<p><a href="https://marketplace.atlassian.com/apps/1619252351/edit-inheritance-child-page-edit-restrictions">Install Edit Inheritance for Confluence from the Atlassian Marketplace</a> — free for up to 10 users, Runs on Atlassian (no external servers, no personal data stored).</p>
+<p><a href="https://marketplace.atlassian.com/apps/1619252351/edit-inheritance-child-page-edit-restrictions">Install Edit Inheritance from the Atlassian Marketplace</a> — free for up to 10 users, Runs on Atlassian (no external servers, no personal data stored).</p>
 <p>New to the problem? Read <a href="inherit-edit-restrictions/">How to make child pages inherit edit restrictions in Confluence Cloud</a>: five options, with and without an app.</p>
 <h2>Turn it on for a page</h2>
 <ol>
-<li>Restrict who can edit the page (lock icon → "Anyone can view, only some can edit" or
+<li>Restrict who can edit the page (<strong>Share</strong> → "Anyone can view, only some can edit" or
    "Only specific people can view or edit").</li>
-<li>Open the page's <strong>••• (More actions)</strong> menu → <strong>Edit inheritance</strong>.</li>
+<li>Open the page's <strong>••• (More actions)</strong> menu → <strong>Apps</strong> → <strong>Edit inheritance</strong>.</li>
 <li>Check the list of people and groups who can edit the page, then click <strong>Turn on</strong>.</li>
 </ol>
 <p>You need permission to edit the page. If the page has no edit restriction, there is nothing to
@@ -28,23 +28,24 @@ inherit, and the app tells you so.</p>
 <li><strong>Pages moved under</strong> such a page get the same treatment.</li>
 <li>A child page that already has its <strong>own edit restriction</strong> is left unchanged. On pages the app has
   already updated, it only <strong>adds</strong> missing people and groups and never removes anyone.</li>
-<li>If a child page has inheritance turned on itself, it becomes the source for its own subtree.</li>
+<li>If a child page has inheritance turned on itself, it becomes the source for its own subtree. Moving it
+  under another page with inheritance does not change its restriction.</li>
 </ul>
 <h2>Existing child pages</h2>
 <p>Pages that already exist under the page are not changed when you turn inheritance on. To update them,
 open <strong>Edit inheritance</strong> and click <strong>Apply to existing child pages (N)</strong>. The work runs in the
 background and the dialog shows progress. The result also shows how many pages were skipped because they
 have their own edit restriction. Running it again is safe: pages that already match are
-left alone.</p>
+left alone. If the run finishes with errors, run it again to retry the pages that were not updated.</p>
 <figure><img class="shot" src="../assets/02-apply-existing.png" alt="Apply the restriction to child pages that already exist."><figcaption>Apply the restriction to child pages that already exist.</figcaption></figure>
 <h2>The app user appears in edit restrictions</h2>
-<p>When you turn inheritance on, the app adds its own user, <strong>"Edit Inheritance for Confluence"</strong>, to the
+<p>When you turn inheritance on, the app adds its own user, <strong>"Edit Inheritance: Child Page Edit Restrictions"</strong>, to the
 page's edit restriction, and to its view restriction if the page restricts viewing. It also adds
 itself to the edit restriction of every child page it updates. Confluence requires this: an app can
 only change a restriction it stays part of. Please don't remove the app user from these pages, or the
 app won't be able to update their children.</p>
 <h2>Turning it off</h2>
-<p>Open <strong>Edit inheritance</strong> → <strong>Turn off</strong>. New and moved pages are no longer updated. Restrictions that
+<p>Open <strong>Edit inheritance</strong> → <strong>Turn off</strong> and confirm. New and moved pages are no longer updated. Restrictions that
 were already copied stay as they are, and the app user stays on the page's own restrictions (remove
 it manually if you wish). Confluence administrators can see every page with inheritance
 turned on, and turn it off, under <strong>Confluence settings → Edit Inheritance</strong>.</p>
